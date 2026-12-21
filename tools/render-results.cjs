@@ -29,7 +29,6 @@ const archiveHref='results.html#year-'+latest.year;
 const award=(x)=>x.collegeResult?'<p class="result-stat"><strong>'+e(x.collegeResult)+'</strong> college result</p>':'';
 const hero='<div class="honours-board" id="student-honours"><header class="honours-summary"><div><p class="eyebrow">Results · '+pretty(latest.year)+'</p><h2>Meet our toppers</h2></div>'+award(latest)+'</header>'+(latest.groups?.length?'<div class="honours-groups">'+groups(latest,true)+'</div>':'<p>Result sheets are available in the archive.</p>')+'<div class="rank-foot"><a href="'+archiveHref+'">Browse results archive</a></div></div>';
 const navigation='<nav class="exam-jumps" aria-label="Academic years"><span>Jump to academic year:</span>'+years.map((x,i)=>'<a href="#year-'+x.year+'">'+pretty(x.year)+(i===0?' · Latest':' <span aria-hidden="true">↓</span>')+'</a>').join('')+'</nav>';
-const intro='<section class="exam-hero"><div class="wrap exam-hero-inner"><div class="exam-hero-copy"><nav class="ncte-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Results</span></nav><h1>Examination <em>Results</em></h1><p>Browse D.El.Ed. student honours and result sheets by academic year.</p>'+navigation+'</div><img class="exam-campus" src="assets/results-reference/campus.webp" width="593" height="215" alt="" fetchpriority="high"></div></section>';
 const examAward=x=>x.collegeResult?'<p class="exam-award"><strong>'+e(x.collegeResult)+'</strong><span>college result</span></p>':'';
 function examGroups(cohort){
  return (cohort.groups||[]).map(({label,students})=>{
@@ -49,4 +48,4 @@ const archive=years.map((x,i)=>{
  return '<section class="exam-year" id="year-'+x.year+'" tabindex="-1"><div class="exam-year-heading'+(hasGroups?'':' exam-archive-heading')+'"><h2>'+(hasGroups||i===0?'':'Results archive · ')+pretty(x.year)+'</h2>'+examAward(x)+'</div>'+(hasGroups?'<div class="exam-cohorts">'+examGroups(x)+'</div>':'')+(docs?'<div class="exam-documents">'+docs+'</div>':'')+'</section>';
 }).join('');
 write('index.html',replace(read('index.html'),'results-highlight',hero));
-write('results.html',replace(read('results.html'),'results-archive',intro+'<div class="wrap exam-results">'+archive+'</div>'));
+write('results.html',replace(read('results.html'),'results-archive','<div class="wrap exam-results"><div class="exam-jump-row">'+navigation+'</div>'+archive+'</div>'));
