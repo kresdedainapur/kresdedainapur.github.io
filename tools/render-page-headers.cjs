@@ -8,7 +8,7 @@ const pages={
    label:'About',title:'About the <em>college</em>',text:'The story of K.R.E. Society and teacher education in Ainapur.',
    photo:['assets/blue-reference/rooted-campus-photo.webp',1915,821,'K.R.E.S D.Ed College campus in Ainapur'],
  },
- 'course.html':{label:'Academics',title:'Course and <em>admissions</em>',text:'Diploma in Elementary Education (D.El.Ed.) · 2 years'},
+ 'course.html':{label:'Academics',title:'Course and <em>admissions</em>',text:'Diploma in Education (D.Ed.) · 2 years'},
  'facilities.html':{label:'Facilities',title:'Campus <em>Facilities</em>',text:'Explore the spaces where our students study, live and play.'},
  'campus-life.html':{
    label:'Campus Life',title:'College life in <em>pictures</em>',text:'Student gatherings, celebrations and everyday moments at K.R.E.S D.Ed College, Ainapur.',
@@ -16,7 +16,7 @@ const pages={
    actions:[['#events','Browse photos','↓'],['facilities.html','Explore facilities','→']],
  },
  'professors.html':{label:'Faculty',title:'Faculty and <em>staff</em>',text:'Meet the people supporting teacher education at K.R.E.S D.Ed College.'},
- 'results.html':{label:'Results',title:'Examination <em>Results</em>',text:'Browse D.El.Ed. student honours and result sheets by academic year.'},
+ 'results.html':{label:'Results',title:'Examination <em>Results</em>',text:'Browse D.Ed. student honours and result sheets by academic year.'},
  'ncte-permission.html':{label:'NCTE Permissions',title:'NCTE <em>Permissions</em>',text:'Browse the college’s scanned records and download individual pages.'},
  'contact.html':{label:'Contact',title:'Contact and <em>directions</em>',text:'Ask the college office about courses, admissions or documents.'},
  'faq.html':{label:'Admissions FAQ',parent:['course.html','Academics'],title:'Frequently asked <em>questions</em>',text:'The course, eligibility, and application documents in one place.'},
