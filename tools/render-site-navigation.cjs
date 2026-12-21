@@ -19,7 +19,7 @@ for(const name of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
  assert(old.test(html),name+' must have an existing top header');
  html=html.replace(old,()=>header);
  const sheet=/<link rel="stylesheet" href="[^"]*assets\/site-navigation\.css\?v=\d+">/;
- const tag='<link rel="stylesheet" href="'+base+'assets/site-navigation.css?v=1">';
+ const tag='<link rel="stylesheet" href="'+base+'assets/site-navigation.css?v=20">';
  html=sheet.test(html)?html.replace(sheet,tag):html.replace('</head>',tag+'</head>');
  if(name==='404.html'){
   // The browser resolves a GitHub Pages 404 relative to the missing URL, not 404.html.

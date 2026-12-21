@@ -31,7 +31,7 @@ const sheet=/<link rel="stylesheet" href="[^"]*assets\/page-header\.css\?v=\d+">
 for(const [name,data] of Object.entries(pages)){
  const file=path.join(root,name), base=name==='404.html'?missingBase:'';
  let html=fs.readFileSync(file,'utf8');
- const css='<link rel="stylesheet" href="'+base+'assets/page-header.css?v=1">';
+ const css='<link rel="stylesheet" href="'+base+'assets/page-header.css?v=20">';
  html=sheet.test(html)?html.replace(sheet,css):html.replace('</head>',css+'</head>');
  const crumbs='<a href="'+base+'index.html">Home</a>'+sep+(data.parent?'<a href="'+data.parent[0]+'">'+e(data.parent[1])+'</a>'+sep:'')+'<span aria-current="page">'+e(data.label)+'</span>';
  const photo=data.photo||[base+'assets/page-header-campus.webp',952,313,''];

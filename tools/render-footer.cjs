@@ -20,7 +20,7 @@ for (const name of fs.readdirSync(root).filter(file => file.endsWith('.html'))) 
   if (!page.includes('id="college-page-top"')) {
     page = page.replace(/<body\b[^>]*>/, '$&<span id="college-page-top" tabindex="-1"></span>');
   }
-  const cssLink = '<link rel="stylesheet" href="' + base + 'assets/site-footer.css?v=2">';
+  const cssLink = '<link rel="stylesheet" href="' + base + 'assets/site-footer.css?v=20">';
   page = stylesheet.test(page) ? page.replace(stylesheet, cssLink) : page.replace('</head>', cssLink + '</head>');
   page = page.replace(found, () => footer.replaceAll('{{base}}', base));
   fs.writeFileSync(file, page);
