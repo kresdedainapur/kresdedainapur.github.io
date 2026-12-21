@@ -4,7 +4,7 @@ const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const missingBase = process.argv[3] || '/';
 assert(/^\/(?:[\w-]+\/)*$/.test(missingBase), 'Expected a root-relative 404 base');
 const footer = fs.readFileSync(path.join(__dirname, 'site-footer.inc'), 'utf8').trim();
-const stylesheet = /<link rel="stylesheet" href="[^"]*assets\/site-footer\.css\?v=1">/;
+const stylesheet = /<link rel="stylesheet" href="[^"]*assets\/site-footer\.css\?v=\d+">/;
 const found = /<footer\b[^>]*>[\s\S]*?<\/footer>/gi;
 for (const name of fs.readdirSync(root).filter(file => file.endsWith('.html'))) {
   const file = path.join(root, name);
@@ -20,9 +20,8 @@ for (const name of fs.readdirSync(root).filter(file => file.endsWith('.html'))) 
   if (!page.includes('id="college-page-top"')) {
     page = page.replace(/<body\b[^>]*>/, '$&<span id="college-page-top" tabindex="-1"></span>');
   }
-  if (!stylesheet.test(page)) {
-    page = page.replace('</head>', '<link rel="stylesheet" href="' + base + 'assets/site-footer.css?v=1"></head>');
-  }
+  const cssLink = '<link rel="stylesheet" href="' + base + 'assets/site-footer.css?v=2">';
+  page = stylesheet.test(page) ? page.replace(stylesheet, cssLink) : page.replace('</head>', cssLink + '</head>');
   page = page.replace(found, () => footer.replaceAll('{{base}}', base));
   fs.writeFileSync(file, page);
 }
