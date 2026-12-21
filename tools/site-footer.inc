@@ -3,7 +3,7 @@
     <div class="college-foot-grid">
       <div class="college-foot-identity">
         <a class="college-foot-brand" href="{{base}}index.html" aria-label="K.R.E.S. D.Ed College homepage">
-          <img src="{{base}}assets/site-footer-crest.webp" width="156" height="113" alt="" decoding="async" loading="lazy">
+          <img src="{{base}}assets/kres-college-logo-on-navy.png" width="512" height="512" alt="" decoding="async" loading="lazy">
           <span><strong>K.R.E.S. D.Ed College</strong><small>AINAPUR · KARNATAKA</small></span>
         </a>
         <address>

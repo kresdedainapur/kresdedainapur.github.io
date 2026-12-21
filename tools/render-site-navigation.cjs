@@ -21,6 +21,11 @@ for(const name of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
  const sheet=/<link rel="stylesheet" href="[^"]*assets\/site-navigation\.css\?v=\d+">/;
  const tag='<link rel="stylesheet" href="'+base+'assets/site-navigation.css?v=20">';
  html=sheet.test(html)?html.replace(sheet,tag):html.replace('</head>',tag+'</head>');
+ const icon=/<link rel="icon"[^>]*>/g;
+ const touch=/<link rel="apple-touch-icon"[^>]*>/g;
+ html=html.replace(icon,'').replace(touch,'').replace('</head>',
+    '<link rel="icon" type="image/svg+xml" href="'+base+'assets/kres-college-favicon.svg">'+
+    '<link rel="apple-touch-icon" href="'+base+'assets/kres-college-logo.png"></head>');
  if(name==='404.html'){
   // The browser resolves a GitHub Pages 404 relative to the missing URL, not 404.html.
   html=html.replace(/((?:href|src)=")[^"]*?(assets\/college\.(?:css|js)\?v=\d+")/g,'$1'+base+'$2');
