@@ -6,7 +6,7 @@ assert(/^\/(?:[\w-]+\/)*$/.test(missingBase),'Expected a root-relative 404 base'
 const pages={
  'about.html':{
    label:'About',title:'About the <em>college</em>',text:'The story of K.R.E. Society and teacher education in Ainapur.',
-   photo:['assets/about-reference/hero.webp',443,227,'K.R.E.S D.Ed College campus in Ainapur'],
+   photo:['assets/blue-reference/rooted-campus-photo.webp',1915,821,'K.R.E.S D.Ed College campus in Ainapur'],
  },
  'course.html':{label:'Academics',title:'Course and <em>admissions</em>',text:'Diploma in Elementary Education (D.El.Ed.) · 2 years'},
  'facilities.html':{label:'Facilities',title:'Campus <em>Facilities</em>',text:'Explore the spaces where our students study, live and play.'},
