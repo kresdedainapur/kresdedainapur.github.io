@@ -28,11 +28,25 @@ const groups=(cohort,isHome)=> (cohort.groups||[]).map(({label,students})=>{
 const archiveHref='results.html#year-'+latest.year;
 const award=(x)=>x.collegeResult?'<p class="result-stat"><strong>'+e(x.collegeResult)+'</strong> college result</p>':'';
 const hero='<div class="honours-board" id="student-honours"><header class="honours-summary"><div><p class="eyebrow">Results · '+pretty(latest.year)+'</p><h2>Meet our toppers</h2></div>'+award(latest)+'</header>'+(latest.groups?.length?'<div class="honours-groups">'+groups(latest,true)+'</div>':'<p>Result sheets are available in the archive.</p>')+'<div class="rank-foot"><a href="'+archiveHref+'">Browse results archive</a></div></div>';
-const navigation='<nav class="results-years" aria-label="Academic years"><span>Choose academic year</span>'+years.map((x,i)=>'<a href="#year-'+x.year+'">'+pretty(x.year)+(i===0?' <small>Latest</small>':'')+'</a>').join('')+'</nav>';
+const navigation='<nav class="exam-jumps" aria-label="Academic years"><span>Jump to academic year:</span>'+years.map((x,i)=>'<a href="#year-'+x.year+'">'+pretty(x.year)+(i===0?' · Latest':' <span aria-hidden="true">↓</span>')+'</a>').join('')+'</nav>';
+const intro='<section class="exam-hero"><div class="wrap exam-hero-inner"><div class="exam-hero-copy"><nav class="ncte-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Results</span></nav><h1>Examination <em>Results</em></h1><p>Browse D.El.Ed. student honours and result sheets by academic year.</p>'+navigation+'</div><img class="exam-campus" src="assets/results-reference/campus.webp" width="593" height="215" alt="" fetchpriority="high"></div></section>';
+const examAward=x=>x.collegeResult?'<p class="exam-award"><strong>'+e(x.collegeResult)+'</strong><span>college result</span></p>':'';
+function examGroups(cohort){
+ return (cohort.groups||[]).map(({label,students})=>{
+  const cards=students.map(([rank,score,pct,photo,name])=>{
+   const picture=homePhoto(photo,true,cohort.year==='2025-26');
+   const layout=cohort.year==='2025-26'?{'second-1':[84,15.5],'second-2':[90,23.5],'second-3':[86,28.7]}[path.basename(photo,'.webp')]:null;
+   const gold=picture.startsWith('assets/blue-reference/')?'':layout?'<span class="exam-medal" aria-hidden="true" style="--exam-x:'+layout[0]+'%;--exam-y:'+layout[1]+'%">'+rank+'</span>':'<span class="exam-corner" aria-hidden="true">'+rank+'</span>';
+   return '<li><div class="exam-photo"><img src="'+picture+'" alt="'+e(name||label+', rank '+rank+' student, '+pretty(cohort.year))+'" width="218" height="214" decoding="async">'+gold+'</div><div class="exam-score">'+(name?'<span class="exam-name">'+e(name)+'</span>':'')+'<span>'+score+' marks</span><strong>'+e(pct)+'%</strong></div></li>';
+  }).join('');
+  return '<section class="exam-cohort"><h3>'+e(label.replace(' Year','-year'))+' toppers</h3><ol>'+cards+'</ol></section>';
+ }).join('');
+}
+const docIcon='<svg viewBox="0 0 32 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16l10 10v24H4zM20 2v10h10M10 17h14m-14 6h14m-14 6h10"/></svg>';
 const archive=years.map((x,i)=>{
- const docs=(x.sheets||[]).map(([label,file])=>'<article class="panel"><p class="eyebrow">PDF result sheet</p><h3>'+e(label)+'</h3><div class="actions"><a class="button" href="'+link(file)+'">Open PDF ↗</a><a class="text-link" href="'+link(file)+'" download>Download PDF ↓</a></div></article>').join('');
- return '<section class="archive-year" id="year-'+x.year+'" tabindex="-1"><div class="year-heading"><div><p class="eyebrow">'+(i===0?'Latest academic year':'Previous academic year')+'</p><h2>'+pretty(x.year)+'</h2></div>'+award(x)+'</div>'+(x.groups?.length?'<div class="archived-toppers">'+groups(x,false)+'</div>':'')+(docs?'<div class="result-grid">'+docs+'</div>':'')+'</section>';
+ const hasGroups=Boolean(x.groups?.length);
+ const docs=(x.sheets||[]).map(([label,file])=>'<article class="exam-document">'+docIcon+'<h3>'+e(label)+'</h3><div class="exam-links"><a href="'+link(file)+'" aria-label="Open '+e(label)+' PDF, '+pretty(x.year)+'">Open PDF <span aria-hidden="true">↗</span></a><a href="'+link(file)+'" download aria-label="Download '+e(label)+' PDF, '+pretty(x.year)+'">Download PDF <span aria-hidden="true">↓</span></a></div></article>').join('');
+ return '<section class="exam-year" id="year-'+x.year+'" tabindex="-1"><div class="exam-year-heading'+(hasGroups?'':' exam-archive-heading')+'"><h2>'+(hasGroups||i===0?'':'Results archive · ')+pretty(x.year)+'</h2>'+examAward(x)+'</div>'+(hasGroups?'<div class="exam-cohorts">'+examGroups(x)+'</div>':'')+(docs?'<div class="exam-documents">'+docs+'</div>':'')+'</section>';
 }).join('');
 write('index.html',replace(read('index.html'),'results-highlight',hero));
-write('results.html',replace(read('results.html'),'results-archive','<div class="wrap section archive-results">'+navigation+archive+'</div>'));
-
+write('results.html',replace(read('results.html'),'results-archive',intro+'<div class="wrap exam-results">'+archive+'</div>'));
