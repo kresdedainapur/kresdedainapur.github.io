@@ -4,11 +4,6 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const missingBase=process.argv[3]||'/';
 assert(/^\/(?:[\w-]+\/)*$/.test(missingBase),'Expected a root-relative 404 base');
 const pages={
- 'index.html':{
-   label:'Home', title:'Preparing the next generation of <em>teachers.</em>',
-   text:'Explore our Diploma in Elementary Education and discover campus life in Ainapur.',
-   actions:[['course.html#admission','Explore admissions','↗'],['results.html','View results','↗']],
- },
  'about.html':{
    label:'About',title:'About the <em>college</em>',text:'The story of K.R.E. Society and teacher education in Ainapur.',
    photo:['assets/about-reference/hero.webp',443,227,'K.R.E.S D.Ed College campus in Ainapur'],
@@ -38,7 +33,7 @@ for(const [name,data] of Object.entries(pages)){
  let html=fs.readFileSync(file,'utf8');
  const css='<link rel="stylesheet" href="'+base+'assets/page-header.css?v=1">';
  html=sheet.test(html)?html.replace(sheet,css):html.replace('</head>',css+'</head>');
- const crumbs=(name==='index.html'?'':('<a href="'+base+'index.html">Home</a>'+sep+(data.parent?'<a href="'+data.parent[0]+'">'+e(data.parent[1])+'</a>'+sep:'')))+'<span aria-current="page">'+e(data.label)+'</span>';
+ const crumbs='<a href="'+base+'index.html">Home</a>'+sep+(data.parent?'<a href="'+data.parent[0]+'">'+e(data.parent[1])+'</a>'+sep:'')+'<span aria-current="page">'+e(data.label)+'</span>';
  const photo=data.photo||[base+'assets/page-header-campus.webp',952,313,''];
  const actions=!data.actions?'':'<div class="page-banner-actions">'+data.actions.map(([href,label,arrow],i)=>'<a'+(!i?' class="page-banner-primary"':'')+' href="'+e(href)+'">'+e(label)+' <span aria-hidden="true">'+arrow+'</span></a>').join('')+'</div>';
  const hero=start+'<section class="shared-page-banner'+(data.photo?' shared-page-banner-photo':'')+'" aria-labelledby="page-banner-title"><div class="page-banner-inner"><div class="page-banner-copy"><nav class="page-banner-breadcrumb" aria-label="Breadcrumb">'+crumbs+'</nav><h1 id="page-banner-title">'+data.title+'</h1><p class="page-banner-summary">'+e(data.text)+'</p>'+actions+'</div><figure class="page-banner-art"><img src="'+e(photo[0])+'" width="'+photo[1]+'" height="'+photo[2]+'" alt="'+e(photo[3])+'" fetchpriority="high" decoding="async"></figure></div></section>'+end;
