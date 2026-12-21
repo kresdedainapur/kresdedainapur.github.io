@@ -6,7 +6,8 @@ const write=(f,s)=>fs.writeFileSync(path.join(root,f),s);
 const {years}=JSON.parse(read('content/results.json'));
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pretty=y=>y.replace('-','–');
-const link=f=>{assert(/^(assets\/ranks|RESULTS)\/[a-zA-Z0-9._/-]+$/.test(f)&&!f.split('/').includes('..')&&fs.existsSync(path.join(root,f)),'Missing or invalid asset: '+f);return e(f);};
+const link=f=>{assert(/^(assets\/(?:ranks|blue-reference)|RESULTS)\/[a-zA-Z0-9._/-]+$/.test(f)&&!f.split('/').includes('..')&&fs.existsSync(path.join(root,f)),'Missing or invalid asset: '+f);return e(f);};
+function homePhoto(photo,isHome,current){const v=path.basename(photo);return current&&isHome&&/^first-[123]\.webp$/.test(v)?'assets/blue-reference/'+v:link(photo);}
 const badgeLayout={'first-1':[89,11],'first-2':[75,18],'first-3':[81,25],'second-1':[83,10],'second-2':[91,18],'second-3':[86,23]};
 function medal(photo,rank,isHome){const m=badgeLayout[path.basename(photo,'.webp')];return isHome&&m?'<span class="portrait-medal" aria-hidden="true" style="--medal-x:'+m[0]+'%;--medal-y:'+m[1]+'%">'+rank+'</span>':'';}
 function replace(s,id,value){const from='<!-- '+id+':start -->',to='<!-- '+id+':end -->';const i=s.indexOf(from),j=s.indexOf(to,i);assert(i>=0&&j>=0,id);return s.slice(0,i)+from+value+to+s.slice(j+to.length);}
@@ -21,7 +22,7 @@ years.forEach(({year,groups=[],sheets=[],collegeResult})=>{
 years.sort((a,b)=>b.year.localeCompare(a.year));
 const latest=years[0];
 const groups=(cohort,isHome)=> (cohort.groups||[]).map(({label,students})=>{
- const cards=students.map(([rank,score,pct,photo,name])=>'<li class="rank"><figure class="portrait"><img src="'+link(photo)+'" width="218" height="214" alt="'+e(name||label+', rank '+rank+' student, '+pretty(cohort.year))+'" '+(isHome?'':'loading="lazy" ')+'decoding="async">'+medal(photo,rank,isHome)+'</figure><div class="rank-text"><b>'+e(name||'Rank '+rank)+'</b><span>'+e(name?'Rank '+rank+' · ':'')+score+' marks · <strong>'+e(pct)+'%</strong></span></div></li>').join('');
+ const cards=students.map(([rank,score,pct,photo,name])=>'<li class="rank"><figure class="portrait"><img src="'+homePhoto(photo,isHome,cohort.year==='2025-26')+'" width="218" height="214" alt="'+e(name||label+', rank '+rank+' student, '+pretty(cohort.year))+'" '+(isHome?'':'loading="lazy" ')+'decoding="async">'+(homePhoto(photo,isHome,cohort.year==='2025-26').startsWith('assets/blue-reference/')?'':medal(photo,rank,isHome))+'</figure><div class="rank-text"><b>'+e(name||'Rank '+rank)+'</b><span>'+e(name?'Rank '+rank+' · ':'')+score+' marks · <strong>'+e(pct)+'%</strong></span></div></li>').join('');
  return '<section class="rank-slide" aria-label="'+e(label)+' results"><'+(isHome?'h2':'h3')+'>'+e(isHome?label.replace(' Year','-year'):label)+(isHome?' toppers.</':' toppers</')+(isHome?'h2':'h3')+'><ol>'+cards+'</ol></section>';
 }).join('');
 const archiveHref='results.html#year-'+latest.year;
