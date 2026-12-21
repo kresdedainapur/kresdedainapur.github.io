@@ -33,6 +33,10 @@
     </div>
     <div class="college-foot-end">
       <span>© 2026 K.R.E.S. D.Ed College, Ainapur</span>
+      <a class="college-foot-credit" href="https://santuparashetti.github.io/" aria-label="Designed with love by Santosh Parashetti">
+        <span>Designed with <span class="college-foot-heart" aria-hidden="true">♥</span> by</span>
+        <span class="college-foot-credit-mark"><img src="{{base}}img/developer-logo.png" width="290" height="280" alt="" decoding="async" loading="lazy"></span>
+      </a>
       <a href="#college-page-top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </div>
