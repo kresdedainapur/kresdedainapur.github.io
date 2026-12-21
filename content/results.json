@@ -1,0 +1,69 @@
+{
+  "years": [
+    {
+      "year": "2025-26",
+      "collegeResult": "100%",
+      "groups": [
+        {
+          "label": "First Year",
+          "students": [
+            [
+              1,
+              740,
+              "92.50",
+              "assets/ranks/first-1.webp"
+            ],
+            [
+              2,
+              716,
+              "89.50",
+              "assets/ranks/first-2.webp"
+            ],
+            [
+              3,
+              715,
+              "89.37",
+              "assets/ranks/first-3.webp"
+            ]
+          ]
+        },
+        {
+          "label": "Second Year",
+          "students": [
+            [
+              1,
+              734,
+              "91.75",
+              "assets/ranks/second-1.webp"
+            ],
+            [
+              2,
+              732,
+              "91.50",
+              "assets/ranks/second-2.webp"
+            ],
+            [
+              3,
+              727,
+              "90.87",
+              "assets/ranks/second-3.webp"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": "2019-20",
+      "sheets": [
+        [
+          "First Year",
+          "RESULTS/1st_year.pdf"
+        ],
+        [
+          "Second Year",
+          "RESULTS/2nd_year.pdf"
+        ]
+      ]
+    }
+  ]
+}
