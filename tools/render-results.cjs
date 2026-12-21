@@ -25,7 +25,8 @@ const groups=(cohort,isHome)=> (cohort.groups||[]).map(({label,students})=>{
  const cards=students.map(([rank,score,pct,photo,name])=>'<li class="rank"><figure class="portrait">'+portrait(photo,name||label+', rank '+rank+' student, '+pretty(cohort.year),!isHome)+ribbon(rank)+'</figure><div class="rank-text"><b>'+e(name||'Rank '+rank)+'</b><span>'+e(name?'Rank '+rank+' · ':'')+score+' marks · <strong>'+e(pct)+'%</strong></span></div></li>').join('');
  return '<section class="rank-slide" aria-label="'+e(label)+' results"><'+'h3'+'>'+e(isHome?label.replace(' Year','-year'):label)+(isHome?' toppers.</':' toppers</')+'h3'+'><ol>'+cards+'</ol></section>';
 }).join('');
-const archiveHref='results.html#year-'+latest.year;
+const archiveYear = years.find(year => year.year !== latest.year && year.sheets?.length);
+const archiveHref = archiveYear ? 'results.html#year-' + archiveYear.year : 'results.html';
 const award=(x)=>x.collegeResult?'<p class="result-stat"><strong>'+e(x.collegeResult)+'</strong> college result</p>':'';
 const hero='<div class="honours-board" id="student-honours"><header class="honours-summary"><div><p class="eyebrow">Results · '+pretty(latest.year)+'</p><h2>Meet our toppers</h2></div>'+award(latest)+'</header>'+(latest.groups?.length?'<div class="honours-groups">'+groups(latest,true)+'</div>':'<p>Result sheets are available in the archive.</p>')+'<div class="rank-foot"><a href="'+archiveHref+'">Browse results archive</a></div></div>';
 const navigation='<nav class="exam-jumps" aria-label="Academic years"><span>Jump to academic year:</span>'+years.map((x,i)=>'<a href="#year-'+x.year+'">'+pretty(x.year)+(i===0?' · Latest':' <span aria-hidden="true">↓</span>')+'</a>').join('')+'</nav>';
