@@ -7,9 +7,9 @@ const {years}=JSON.parse(read('content/results.json'));
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pretty=y=>y.replace('-','–');
 const link=f=>{assert(/^(assets\/(?:ranks|blue-reference)|RESULTS)\/[a-zA-Z0-9._/-]+$/.test(f)&&!f.split('/').includes('..')&&fs.existsSync(path.join(root,f)),'Missing or invalid asset: '+f);return e(f);};
-function homePhoto(photo,isHome,current){const v=path.basename(photo);return current&&isHome&&/^first-[123]\.webp$/.test(v)?'assets/blue-reference/'+v:link(photo);}
-const badgeLayout={'first-1':[89,11],'first-2':[75,18],'first-3':[81,25],'second-1':[83,10],'second-2':[91,18],'second-3':[86,23]};
-function medal(photo,rank,isHome){const m=badgeLayout[path.basename(photo,'.webp')];return isHome&&m?'<span class="portrait-medal" aria-hidden="true" style="--medal-x:'+m[0]+'%;--medal-y:'+m[1]+'%">'+rank+'</span>':'';}
+// The shared rank ribbon is separate from the unretouched photo on both pages.
+const ribbon=rank=>'<span class="rank-ribbon" aria-hidden="true">'+rank+'</span>';
+const portrait=(photo,alt,lazy)=>'<img src="'+link(photo)+'" alt="'+e(alt)+'" '+(lazy?'loading="lazy" ':'')+'decoding="async">';
 function replace(s,id,value){const from='<!-- '+id+':start -->',to='<!-- '+id+':end -->';const i=s.indexOf(from),j=s.indexOf(to,i);assert(i>=0&&j>=0,id);return s.slice(0,i)+from+value+to+s.slice(j+to.length);}
 assert(years.length&&new Set(years.map(x=>x.year)).size===years.length,'Use one entry per academic year');
 years.forEach(({year,groups=[],sheets=[],collegeResult})=>{
@@ -22,7 +22,7 @@ years.forEach(({year,groups=[],sheets=[],collegeResult})=>{
 years.sort((a,b)=>b.year.localeCompare(a.year));
 const latest=years[0];
 const groups=(cohort,isHome)=> (cohort.groups||[]).map(({label,students})=>{
- const cards=students.map(([rank,score,pct,photo,name])=>'<li class="rank"><figure class="portrait"><img src="'+homePhoto(photo,isHome,cohort.year==='2025-26')+'" width="218" height="214" alt="'+e(name||label+', rank '+rank+' student, '+pretty(cohort.year))+'" '+(isHome?'':'loading="lazy" ')+'decoding="async">'+(homePhoto(photo,isHome,cohort.year==='2025-26').startsWith('assets/blue-reference/')?'':medal(photo,rank,isHome))+'</figure><div class="rank-text"><b>'+e(name||'Rank '+rank)+'</b><span>'+e(name?'Rank '+rank+' · ':'')+score+' marks · <strong>'+e(pct)+'%</strong></span></div></li>').join('');
+ const cards=students.map(([rank,score,pct,photo,name])=>'<li class="rank"><figure class="portrait">'+portrait(photo,name||label+', rank '+rank+' student, '+pretty(cohort.year),!isHome)+ribbon(rank)+'</figure><div class="rank-text"><b>'+e(name||'Rank '+rank)+'</b><span>'+e(name?'Rank '+rank+' · ':'')+score+' marks · <strong>'+e(pct)+'%</strong></span></div></li>').join('');
  return '<section class="rank-slide" aria-label="'+e(label)+' results"><'+'h3'+'>'+e(isHome?label.replace(' Year','-year'):label)+(isHome?' toppers.</':' toppers</')+'h3'+'><ol>'+cards+'</ol></section>';
 }).join('');
 const archiveHref='results.html#year-'+latest.year;
@@ -33,10 +33,7 @@ const examAward=x=>x.collegeResult?'<p class="exam-award"><strong>'+e(x.collegeR
 function examGroups(cohort){
  return (cohort.groups||[]).map(({label,students})=>{
   const cards=students.map(([rank,score,pct,photo,name])=>{
-   const picture=homePhoto(photo,true,cohort.year==='2025-26');
-   const layout=cohort.year==='2025-26'?{'second-1':[84,15.5],'second-2':[90,23.5],'second-3':[86,28.7]}[path.basename(photo,'.webp')]:null;
-   const gold=picture.startsWith('assets/blue-reference/')?'':layout?'<span class="exam-medal" aria-hidden="true" style="--exam-x:'+layout[0]+'%;--exam-y:'+layout[1]+'%">'+rank+'</span>':'<span class="exam-corner" aria-hidden="true">'+rank+'</span>';
-   return '<li><div class="exam-photo"><img src="'+picture+'" alt="'+e(name||label+', rank '+rank+' student, '+pretty(cohort.year))+'" width="218" height="214" decoding="async">'+gold+'</div><div class="exam-score">'+(name?'<span class="exam-name">'+e(name)+'</span>':'')+'<span>'+score+' marks</span><strong>'+e(pct)+'%</strong></div></li>';
+   return '<li><div class="exam-photo">'+portrait(photo,name||label+', rank '+rank+' student, '+pretty(cohort.year),true)+ribbon(rank)+'</div><div class="exam-score">'+(name?'<span class="exam-name">'+e(name)+'</span>':'')+'<span>'+score+' marks</span><strong>'+e(pct)+'%</strong></div></li>';
   }).join('');
   return '<section class="exam-cohort"><h3>'+e(label.replace(' Year','-year'))+' toppers</h3><ol>'+cards+'</ol></section>';
  }).join('');
